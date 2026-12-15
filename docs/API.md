@@ -159,7 +159,19 @@ Purge planifiée `RetentionService.purge()` chaque nuit à 03:17 UTC (coupée pa
 | Abonnements push (`PushSubscription`) | 60 jours sans ouverture de l'application, ou session terminée | X5B ; supprimés aussi à la déconnexion et à la désactivation du compte |
 | Sessions fermées ou échues (`RefreshToken`) | 30 jours après la fin | |
 | Liens de réinitialisation, codes de vérification d'email | 7 jours après usage ou échéance | |
-| Journaux d'audit, commandes, paiements, paie | non purgés | obligations comptables et légales ; anonymisation à la suppression d'un compte client (P2C) |
+| Journaux d'audit, commandes, paiements, paie | non purgés | obligations comptables et légales ; anonymisation à la suppression d'un compte client (P2C) ou d'un membre du personnel |
+
+### Registre de conservation à l'anonymisation d'un membre du personnel
+| Donnée | Après anonymisation | Pourquoi |
+|---|---|---|
+| Commandes (`waiterId`), paiements et encaissements (`recordedById`), sessions de caisse | **conservés**, rattachés à l'identifiant devenu anonyme | pièces comptables (durée légale de conservation) |
+| Pointages (durées, pauses, motifs de correction) et contrat / poste / taux horaire de la fiche | **conservés** | registre du temps de travail et paie (code du travail) |
+| Type, dates et statut des absences ; créneaux de planning | **conservés** (motifs et notes effacés) | congés payés, calcul de la paie |
+| Journal d'audit (`AuditLog`) | **conservé** | traçabilité sécurité et comptable ; le nom affiché devient « Ancien membre » |
+| Messages des canaux communs | conservés sous le nom anonyme | historique de service ; messages directs vidés |
+| Nom, email, téléphone, avatar, 2FA, contact d'urgence, notes, code de pointage | **effacés** | données personnelles sans obligation de conservation |
+| Sessions, abonnements push, liens de réinitialisation | **supprimés** | |
+| Journal de connexion (`LoginEvent`) | conservé sans email, IP ni navigateur (purge à 12 mois) | sécurité |
 
 Constantes : `RETENTION_DAYS` (`apps/api/src/security/retention.service.ts`).
 
@@ -198,7 +210,17 @@ Rôles : **personnel** = ADMIN, MANAGER, WAITER, KITCHEN (le livreur, `DRIVER`, 
 ## Équipe — `/tenant/staff`
 `GET` (responsables) · `POST` (Admin : `{email, firstName, lastName, phone?, role}` → `temporaryPassword` affiché une fois) ·
 `PATCH /:id` (Admin ; pas son propre rôle). Activation, réinitialisation, 2FA : routes `/tenant/security/users/...`.
-Limite `maxUsers` du plan → `409 {code: "PLAN_LIMIT"}`.
+Limite `maxUsers` du plan → `409 {code: "PLAN_LIMIT"}`. La liste porte `anonymizedAt` (compte anonymisé).
+
+### RGPD du personnel — export et effacement (tous plans)
+| Méthode | Route | Rôles | Description |
+|---|---|---|---|
+| GET | `/tenant/staff/me/data-export` | tout le personnel (dont livreur) | JSON de **mes** données : `{exportedAt, profile, staffFile, shifts, attendances, absences, messages, sessions, loginEvents}`. Audit `staff.data_export` |
+| GET | `/tenant/staff/:id/data-export` | ADMIN | Même export pour un membre ; autre restaurant ou client → 404. Audit `staff.data_export` |
+| POST | `/tenant/staff/:id/anonymize` | ADMIN | `{confirmName}` (nom complet affiché, casse et espaces ignorés ; sinon 400). **409** : soi-même, dernier administrateur actif. 404 : autre restaurant / client. Idempotent : déjà anonymisé → `200 {anonymized: true, alreadyDone: true}` sans second audit. Audit `staff.anonymized` |
+
+Export : jamais de secret (hash du mot de passe, secret et codes 2FA, jetons de session, code de pointage haché, clés push) ni de note interne (`notes` de la fiche, notes de créneaux, note de décision d'absence) ; seuls les créneaux **publiés** et les messages **écrits par la personne** y figurent ; sessions et connexions sans jeton.
+Anonymisation (une seule transaction, sérialisée par restaurant) : compte désactivé, nom → « Ancien membre n°xxxxxx », email → adresse `.invalid` unique, téléphone / avatar (supprimé du stockage) / 2FA / consentement effacés, mot de passe remplacé par un aléa ; sessions, abonnements push, liens de réinitialisation, appartenances aux canaux supprimés ; fiche : contact d'urgence, notes et code de pointage effacés ; notes de créneaux et motifs d'absence effacés ; messages directs vidés (messages des canaux communs conservés sous le nom anonyme) ; journal de connexion : email, IP et navigateur effacés ; journal des notifications masqué. Un compte anonymisé ne peut plus être modifié, réactivé ni recevoir de mot de passe (409).
 
 ## Tables — `/tenant/tables`
 `GET` (personnel ; `openOrders` = commandes ouvertes) · `POST`/`PATCH /:id`/`DELETE /:id` (responsables ; une table déjà utilisée est désactivée)

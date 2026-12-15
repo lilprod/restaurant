@@ -18,6 +18,8 @@ export type UserAction = "reset-password" | "unlock" | "disable-2fa" | "revoke-s
 export interface SecurityUser {
   id: string; email: string; firstName: string; lastName: string; role: string; isActive: boolean;
   twoFactorEnabled: boolean; locked: boolean; lastLoginAt: string | null; mustChangePassword?: boolean;
+  /** Compte anonymisé (RGPD) : plus aucune action possible. */
+  anonymizedAt?: string | null;
 }
 
 export interface UsersAdapter<U extends SecurityUser> {
@@ -86,7 +88,7 @@ export function UsersSecurityTable<U extends SecurityUser>({ adapter, emptyActio
           <Avatar firstName={u.firstName} lastName={u.lastName} size={32} />
           <div className="flex min-w-0 flex-col">
             <span className="truncate font-medium">{name(u)}{u.id === adapter.currentUserId && <span className="ml-1.5 text-xs font-normal text-muted-foreground">(vous)</span>}</span>
-            <span className="truncate text-xs text-muted-foreground">{u.email}</span>
+            <span className="truncate text-xs text-muted-foreground">{u.anonymizedAt ? "Compte anonymisé" : u.email}</span>
           </div>
         </div>
       ),
@@ -119,7 +121,7 @@ export function UsersSecurityTable<U extends SecurityUser>({ adapter, emptyActio
                 <Avatar firstName={u.firstName} lastName={u.lastName} size={32} />
                 <div className="min-w-0">
                   <p className="truncate font-medium">{name(u)}</p>
-                  <p className="truncate text-xs text-muted-foreground">{u.email}</p>
+                  <p className="truncate text-xs text-muted-foreground">{u.anonymizedAt ? "Compte anonymisé" : u.email}</p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -129,7 +131,7 @@ export function UsersSecurityTable<U extends SecurityUser>({ adapter, emptyActio
               <p className="text-xs text-muted-foreground">Dernière connexion : {u.lastLoginAt ? formatRelative(u.lastLoginAt) : "jamais"}</p>
             </div>
           )}
-          rowActions={adapter.canWrite ? (u) => (
+          rowActions={adapter.canWrite ? (u) => u.anonymizedAt ? null : (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label={`Actions pour ${name(u)}`}><MoreHorizontal /></Button>
@@ -169,8 +171,8 @@ export function UsersSecurityTable<U extends SecurityUser>({ adapter, emptyActio
 function UserStateBadges({ u }: { u: SecurityUser }) {
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      {!u.isActive ? <Badge tone="gray" dot>Désactivé</Badge> : u.locked ? <Badge tone="red" dot>Verrouillé</Badge> : <Badge tone="green" dot>Actif</Badge>}
-      <Badge tone={u.twoFactorEnabled ? "blue" : "outline"}>{u.twoFactorEnabled ? "2FA" : "Sans 2FA"}</Badge>
+      {u.anonymizedAt ? <Badge tone="gray" dot>Anonymisé</Badge> : !u.isActive ? <Badge tone="gray" dot>Désactivé</Badge> : u.locked ? <Badge tone="red" dot>Verrouillé</Badge> : <Badge tone="green" dot>Actif</Badge>}
+      {!u.anonymizedAt && <Badge tone={u.twoFactorEnabled ? "blue" : "outline"}>{u.twoFactorEnabled ? "2FA" : "Sans 2FA"}</Badge>}
       {u.mustChangePassword && <Badge tone="amber">Mot de passe à changer</Badge>}
     </div>
   );

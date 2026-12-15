@@ -51,7 +51,7 @@ export function AccountPage() {
           <TabsTrigger value="sessions">Sessions</TabsTrigger>
           <TabsTrigger value="historique">Historique</TabsTrigger>
         </TabsList>
-        <TabsContent value="profil"><ProfileTab /></TabsContent>
+        <TabsContent value="profil"><div className="flex flex-col gap-6"><ProfileTab /><MyDataCard /></div></TabsContent>
         <TabsContent value="securite"><div className="flex flex-col gap-6"><PasswordCard /><TwoFactorCard /></div></TabsContent>
         <TabsContent value="sessions"><SessionsTab /></TabsContent>
         <TabsContent value="historique"><HistoryTab /></TabsContent>
@@ -124,6 +124,34 @@ function ProfileTab() {
         </div>
       </SettingsSection>
     </form>
+  );
+}
+
+/** RGPD : le personnel d'un restaurant télécharge ses données (accès et portabilité). L'effacement passe par l'administrateur. */
+function MyDataCard() {
+  const session = useSession();
+  const user = useUser();
+  const [busy, setBusy] = React.useState(false);
+  if (session.space !== "tenant" || user.role === "CUSTOMER") return null;
+  async function run() {
+    setBusy(true);
+    try {
+      const data = await session.client.get("/tenant/staff/me/data-export");
+      downloadText(`mes-donnees-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(data, null, 2), "application/json");
+      toast.success("Vos données ont été téléchargées");
+    } catch (e) { toastError(e); }
+    finally { setBusy(false); }
+  }
+  return (
+    <SettingsSection
+      title="Mes données personnelles"
+      description="Téléchargez une copie de vos données : profil, fiche, créneaux, pointages, absences, messages, sessions et connexions (format JSON). Les notes internes de vos responsables n'en font pas partie."
+    >
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[13px] text-muted-foreground">Pour demander l'effacement de votre compte, contactez l'administrateur du restaurant.</p>
+        <Button type="button" variant="secondary" size="sm" loading={busy} onClick={() => void run()}><Download /> Télécharger mes données</Button>
+      </div>
+    </SettingsSection>
   );
 }
 

@@ -1,5 +1,5 @@
 import type {
-  BrandingInput, BusinessInput, CategoryInput, CompanyInput, CreateOrderInput, CreateStaffInput, CreateTenantInput, LicensingSettings,
+  BrandingInput, BusinessInput, CategoryInput, CompanyInput, CreateOrderInput, CreateStaffInput, AnonymizeStaffInput, CreateTenantInput, LicensingSettings,
   FormulaInput, FormulaUpdateInput, LocalizationInput, MenuItemInput, PromotionInput, NotificationsSettingsInput, OperationsInput, OrderItemInput, OrderPaymentInput, PaymentInstructionsInput, PlanInput,
   PlatformSecurityInput, RecordPaymentInput, RegistrationInput, TableInput, TenantSecurityInput,
   CreateStockCountInput, IngredientInput, IngredientUpdate, PurchaseOrderInput, PurchaseOrderUpdate, ReceivePurchaseInput, RecipeInput,
@@ -16,7 +16,7 @@ import type {
   AuditLogList, AuditLogQueryParams,
   AccountSummary, Allergen, AssetKind, NotificationList, NotificationsQuery, PushConfig, PushSubscriptionBody, BrandingSettings, DiningTable, FloorPlan, TableLayoutEntry, LoginEvent, MenuCategory, MenuItem, Order, OrderItemStatus,
   OrderPaymentResult, OrderReceipt, OrdersQuery, PublicMenu, RegisterCloseResult, RegisterCurrent, RegisterSession, StaffMember,
-  StaffRole, TableStatus, TenantDashboard, LoginResponse, LoginResult, LoginSuccess, Paginated, PaymentList,
+  StaffRole, StaffDataExport, TableStatus, TenantDashboard, LoginResponse, LoginResult, LoginSuccess, Paginated, PaymentList,
   Plan, PlatformDashboard, PlatformPublicBranding, PlatformRole, PlatformSettingsAll, PlatformUserView, Profile, PublicPlan, Receipt,
   RecordPaymentResult, Registration, RegistrationStatus, SessionRow, SubscriptionWithPayments, Tenant, TenantDetail, TenantLicense,
   TenantListItem, TenantPublicBranding, TenantSettingsAll, TenantStatus, TenantUserSecurity, TwoFactorSetup,
@@ -278,6 +278,10 @@ export function tenantApi(c: ApiClient) {
       create: (body: CreateStaffInput) => c.post<StaffMember & { temporaryPassword: string }>("/tenant/staff", body),
       update: (id: string, body: { firstName?: string; lastName?: string; phone?: string; role?: StaffRole }) =>
         c.patch<StaffMember>(`/tenant/staff/${enc(id)}`, body),
+      /** RGPD : mes données (tout le personnel) · celles d'un membre (administrateur) · effacement par anonymisation (administrateur). */
+      exportMine: () => c.get<StaffDataExport>("/tenant/staff/me/data-export"),
+      exportOne: (id: string) => c.get<StaffDataExport>(`/tenant/staff/${enc(id)}/data-export`),
+      anonymize: (id: string, body: AnonymizeStaffInput) => c.post<{ anonymized: true; alreadyDone: boolean }>(`/tenant/staff/${enc(id)}/anonymize`, body),
     },
     tables: {
       list: (q: { all?: boolean } = {}) => c.get<DiningTable[]>("/tenant/tables", { query: { all: q.all ? "true" : undefined } }),
