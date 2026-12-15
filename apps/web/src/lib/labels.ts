@@ -113,3 +113,36 @@ export const ABSENCE_STATUS_LABEL: Record<string, string> = { PENDING: "En atten
 export const PRESENCE_LABEL: Record<string, string> = { OFF: "Hors service", CLOCKED_IN: "En service", ON_BREAK: "En pause" };
 export const ATTENDANCE_SOURCE_LABEL: Record<string, string> = { SELF: "Compte", KIOSK: "Tablette", MANUAL: "Saisie" };
 export const PUNCH_LABEL: Record<string, string> = { IN: "Arrivée", OUT: "Départ", BREAK_START: "Début de pause", BREAK_END: "Fin de pause" };
+
+// ── Journal d'audit ──
+export const AUDIT_ACTION_LABEL: Record<string, string> = {
+  "customer.delete": "Compte client supprimé", "customer.export": "Données client exportées", "customer.signup": "Compte client créé",
+  "delivery.assign": "Livraison attribuée", "delivery.complete": "Livraison terminée", "delivery.fail": "Livraison échouée", "delivery.settle": "Règlement livreur",
+  "delivery.zone.create": "Zone de livraison créée", "delivery.zone.update": "Zone de livraison modifiée", "delivery.zone.delete": "Zone de livraison supprimée",
+  "floorplan.create": "Plan de salle créé", "floorplan.update": "Plan de salle modifié", "floorplan.delete": "Plan de salle supprimé", "floorplan.layout": "Disposition des tables modifiée",
+  "inventory.adjust": "Stock ajusté", "inventory.count.validate": "Inventaire validé", "inventory.ingredient.archive": "Ingrédient archivé",
+  "inventory.ingredient.restore": "Ingrédient restauré", "inventory.waste": "Perte déclarée",
+  "license.status_changed": "Statut de licence modifié", "notification.resend": "Notification renvoyée",
+  "order.cancel": "Commande annulée", "order.item.cancel": "Article annulé", "order.move": "Commande déplacée", "order.payment.refund": "Paiement remboursé",
+  "payment.record": "Paiement enregistré", "payment.void": "Paiement annulé", "plan.create": "Offre créée", "plan.update": "Offre modifiée",
+  "platform_user.create": "Membre de l’équipe créé", "purchase.cancel": "Achat annulé", "purchase.receive": "Achat réceptionné",
+  "register.open": "Caisse ouverte", "register.close": "Caisse clôturée", "registration.approve": "Inscription validée", "registration.reject": "Inscription rejetée",
+  "report.export": "Rapport exporté", "reservation.cancel": "Réservation annulée", "reservation.force": "Réservation forcée",
+  "reservations.closure.create": "Fermeture ajoutée", "reservations.closure.delete": "Fermeture supprimée", "reservations.hours.update": "Horaires modifiés",
+  "review.hide": "Avis masqué", "review.unhide": "Avis réaffiché", "review.reply": "Réponse à un avis", "review.reply_delete": "Réponse supprimée",
+  "security.activate": "Compte activé", "security.deactivate": "Compte désactivé", "security.reset_password": "Mot de passe réinitialisé",
+  "security.revoke_sessions": "Sessions fermées", "security.unlock": "Compte déverrouillé", "security.session.token_reuse": "Vol de jeton présumé (session révoquée)",
+  "staff.absence.cancel": "Absence annulée", "staff.absence.record": "Absence enregistrée", "staff.attendance.correct": "Pointage corrigé", "staff.attendance.create": "Pointage ajouté",
+  "staff.create": "Membre créé", "staff.update": "Membre modifié", "staff.kiosk.locked": "Borne de pointage verrouillée", "staff.kiosk.unlock": "Borne de pointage déverrouillée",
+  "staff.planning.copy": "Planning copié", "staff.planning.publish": "Planning publié", "staff.profile.update": "Fiche personnel modifiée",
+  "staff.shift.create": "Créneau ajouté", "staff.shift.update": "Créneau modifié", "staff.shift.delete": "Créneau supprimé",
+  "table.merge": "Tables fusionnées", "table.split": "Tables séparées",
+  "tenant.create": "Restaurant créé", "tenant.update": "Restaurant modifié", "tenant.suspend": "Restaurant suspendu", "tenant.reactivate": "Restaurant réactivé",
+};
+/** Libellé lisible d'une action d'audit, avec repli sur le code brut. */
+export const auditActionLabel = (a: string) => AUDIT_ACTION_LABEL[a] ?? a;
+export const AUDIT_ENTITY_LABEL: Record<string, string> = {
+  Session: "Session", User: "Utilisateur", PlatformUser: "Utilisateur plateforme", Tenant: "Restaurant", Order: "Commande", Reservation: "Réservation",
+  Payment: "Paiement", Plan: "Offre", Review: "Avis", Table: "Table", Delivery: "Livraison", Setting: "Réglage",
+};
+export const auditEntityLabel = (e: string) => AUDIT_ENTITY_LABEL[e] ?? e;

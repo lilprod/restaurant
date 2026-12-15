@@ -149,6 +149,9 @@ audit des changements, en-têtes HTTP de sécurité (Helmet), limitation de déb
 
 Filtres (`auditLogQuerySchema`) : `action` (préfixe, ex. `reservation.`), `entity`, `entityId`, `userId`, `from`, `to` (une date `AAAA-MM-JJ` inclut la journée),
 `page`, `pageSize` (≤ 100, défaut 50) ; du plus récent au plus ancien ; `from > to` → 400. Lecture seule.
+Écrans : `/r/:slug/journal` (ADMIN), `/admin/journal` (SUPER_ADMIN, filtre restaurant) et onglet « Journal » de `/admin/restaurants/:id` ; filtres dans l'URL.
+Vol de jeton : un jeton de rafraîchissement déjà remplacé, rejoué après le délai de grâce, révoque la session et écrit `security.session.token_reuse`
+(entité `Session`, métadonnées `ip`, `userAgent` abrégé, `sinceRotationSeconds` ; jamais le jeton) dans le journal du restaurant ou de la plateforme.
 
 ## Conservation des données (RGPD, X7)
 Purge planifiée `RetentionService.purge()` chaque nuit à 03:17 UTC (coupée par `DISABLE_CRON`), idempotente :

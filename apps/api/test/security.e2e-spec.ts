@@ -396,6 +396,24 @@ describe("Sécurité & paramètres (e2e)", () => {
       // Le voleur comme le titulaire légitime perdent la session : le jeton courant et le jeton d'accès sont refusés.
       expect((await api().post(`${V}/tenant/auth/refresh`).send({ refreshToken: b.refreshToken })).status).toBe(401);
       expect((await api().get(`${V}/tenant/account/me`).set(bearer(b.accessToken))).status).toBe(401);
+      // Le vol présumé est inscrit au journal d'audit du restaurant (visible par l'administrateur), sans jeton.
+      const admin = await tok("kofi", "admin@kofi.tg", PW2);
+      const log = await api().get(`${V}/tenant/audit-logs?action=security.session.token_reuse`).set(bearer(admin));
+      expect(log.status).toBe(200);
+      const entry = log.body.items[0];
+      expect(entry).toMatchObject({ action: "security.session.token_reuse", entity: "Session", user: { email: "admin@kofi.tg" } });
+      expect(entry.metadata).toMatchObject({ sinceRotationSeconds: expect.any(Number) });
+      expect(entry.metadata.sinceRotationSeconds).toBeGreaterThanOrEqual(59);
+      expect(JSON.stringify(log.body)).not.toContain(a.refreshToken);
+    });
+
+    it("ancien jeton plateforme rejoué APRÈS le délai de grâce : entrée dans le journal de la plateforme", async () => {
+      const a = (await api().post(`${V}/platform/auth/login`).send({ email: "root@test.local", password: "Secret123!" })).body;
+      await api().post(`${V}/platform/auth/refresh`).send({ refreshToken: a.refreshToken });
+      await asPlatform(prisma, (tx) => tx.refreshToken.updateMany({ where: { previousTokenHash: hashToken(a.refreshToken) }, data: { rotatedAt: new Date(Date.now() - 60_000) } }));
+      expect((await api().post(`${V}/platform/auth/refresh`).send({ refreshToken: a.refreshToken })).status).toBe(401);
+      const log = await api().get(`${V}/platform/audit-logs?action=security.session.token_reuse`).set(bearer(root));
+      expect(log.body.items[0]).toMatchObject({ action: "security.session.token_reuse", user: { email: "root@test.local" } });
     });
 
     it("la déconnexion révoque la session", async () => {
