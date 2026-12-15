@@ -1,5 +1,5 @@
 import { Compass, Store } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { AuthCard, AuthLayout } from "@/layouts/auth-layout";

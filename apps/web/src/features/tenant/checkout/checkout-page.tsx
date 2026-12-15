@@ -4,7 +4,7 @@ import { orderPaymentSchema } from "@restaurant/validation";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Banknote, CheckCircle2, ChevronRight, CreditCard, Printer, Smartphone, Users, Wallet } from "lucide-react";
 import * as React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";
 import { Card } from "@/components/ui/card";

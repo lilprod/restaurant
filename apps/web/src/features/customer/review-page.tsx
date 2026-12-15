@@ -1,7 +1,7 @@
 import { ApiError } from "@restaurant/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ClockAlert, PartyPopper } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { publicSpace } from "@/app/spaces";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";

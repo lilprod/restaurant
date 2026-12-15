@@ -1,7 +1,7 @@
 import type { CompanyInput } from "@restaurant/validation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Ban, FileText, Printer } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { toast } from "sonner";
 import { DownloadButton } from "@/components/ui/download-button";
 import { BrandMark } from "@/components/brand-mark";

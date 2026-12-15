@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 
 /** Paramètre d'URL lu/écrit comme un état (filtres partageables, « retour » qui fonctionne). */
 export function useUrlParam(key: string, fallback = ""): [string, (v: string | null) => void] {

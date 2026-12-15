@@ -1,6 +1,6 @@
 import { CircleCheck, TriangleAlert } from "lucide-react";
 import * as React from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router";
 import { getTenantSpace, platformSpace } from "@/app/spaces";
 import { isPasswordValid, PasswordChecklist } from "@/components/password-checklist";
 import { PasswordInput } from "@/components/password-input";

@@ -4,7 +4,7 @@ import { publicUpdateReservationSchema } from "@restaurant/validation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarCheck, CalendarX2, Clock, Phone, Users } from "lucide-react";
 import * as React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { toast } from "sonner";
 import { publicSpace } from "@/app/spaces";
 import { Badge } from "@/components/ui/badge";

@@ -6,7 +6,7 @@ import { ArrowRight, Banknote, CalendarClock, CircleCheck, CreditCard, Minus, Pl
 import { AnimatePresence, motion } from "motion/react";
 import * as React from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";

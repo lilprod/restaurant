@@ -5,7 +5,7 @@ import {
   Undo2, UserRound, UtensilsCrossed, WifiOff,
 } from "lucide-react";
 import * as React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { BrandMark } from "@/components/brand-mark";
 import { LiveIndicator } from "@/components/live-indicator";

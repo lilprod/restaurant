@@ -6,7 +6,7 @@ import { CircleCheck, Clock, ShieldCheck, Smartphone } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import * as React from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { publicSpace } from "@/app/spaces";
 import { BrandMark } from "@/components/brand-mark";
 import { PasswordChecklist } from "@/components/password-checklist";

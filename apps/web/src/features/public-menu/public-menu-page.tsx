@@ -2,7 +2,7 @@ import type { PublicMenuItem } from "@restaurant/api-client";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, Clock, Star, TriangleAlert } from "lucide-react";
 import * as React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { publicSpace } from "@/app/spaces";
 import { BrandMark } from "@/components/brand-mark";
 import { DishImage } from "@/components/dish-image";

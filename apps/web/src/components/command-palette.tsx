@@ -3,7 +3,7 @@ import { CornerDownLeft, LogOut, Monitor, Moon, Search, Store, Sun } from "lucid
 import { AnimatePresence, motion } from "motion/react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import * as React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Kbd } from "@/components/ui/kbd";
 import { StatusBadge } from "@/components/ui/badge";
 import { TENANT_STATUS_LABEL } from "@/lib/labels";

@@ -1,7 +1,7 @@
 import { ChevronsUpDown, LogOut, Menu, Search, UserRound } from "lucide-react";
 import { LayoutGroup, motion } from "motion/react";
 import * as React from "react";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router";
 import { BrandMark } from "@/components/brand-mark";
 import { CommandPalette, isMac, useCommandShortcut, type CommandEntry, type TenantSearchResult } from "@/components/command-palette";
 import { ThemeSwitcher, ThemeToggleButton } from "@/components/theme-toggle";

@@ -9,7 +9,7 @@ Interface **en français**, montants **en FCFA (XOF), entiers, prix TTC**, fusea
 | Zone | Techno | Emplacement |
 |---|---|---|
 | API | NestJS 11, Prisma 5, PostgreSQL 16, Socket.io, Zod | `apps/api` |
-| Web | React 19, Vite 6, Tailwind v4, Radix (façon shadcn/ui), TanStack Query, React Router 6, react-hook-form, Motion, Recharts | `apps/web` |
+| Web | React 19, Vite 6, Tailwind v4, Radix (façon shadcn/ui), TanStack Query, React Router 7, react-hook-form, Motion, Recharts | `apps/web` |
 | Mobile | Expo (à créer, fiche X3) | `apps/mobile` |
 | Types partagés | énumérations, constantes | `packages/shared-types` |
 | Validation partagée | schémas Zod utilisés par l'API **et** les formulaires | `packages/validation` |

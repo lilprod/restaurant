@@ -2,7 +2,7 @@ import type { Ingredient, MovementType, StockMovement, WasteRecord } from "@rest
 import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import { Archive, ArrowDownUp, ClipboardCheck, History, MoreHorizontal, Package, Pencil, Plus, Search, Trash2, Truck } from "lucide-react";
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

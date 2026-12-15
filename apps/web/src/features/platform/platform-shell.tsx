@@ -1,6 +1,6 @@
 import { BarChart3, Bell, CreditCard, Inbox, Layers, LayoutDashboard, Plus, Receipt, ScrollText, Settings, ShieldCheck, Store, Users } from "lucide-react";
 import * as React from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router";
 import { AppShell, type NavItem } from "@/layouts/app-shell";
 import { PLATFORM_ROLE_LABEL } from "@/lib/labels";
 import { useSession } from "@/providers/session";

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Navigate } from "react-router-dom";
+import { Navigate } from "react-router";
 import { PageHeader } from "@/components/ui/page-header";
 import { useSpacePath } from "@/providers/space";
 import { AuditLogPanel } from "../security/audit-log-panel";

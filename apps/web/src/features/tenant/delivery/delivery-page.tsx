@@ -2,7 +2,7 @@ import { ApiError, type Delivery, type DeliveryPhase } from "@restaurant/api-cli
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Bike, ChefHat, CircleCheck, CircleX, PackageCheck, Truck } from "lucide-react";
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Callout } from "@/components/ui/callout";

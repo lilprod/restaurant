@@ -5,7 +5,7 @@ import * as React from "react";
 import {
   ArrowLeft, Ban, ChefHat, CloudOff, FileText, Banknote, ChevronRight, HandPlatter, MoreHorizontal, NotebookPen, Pencil, Plus, Printer, Undo2, XCircle,
 } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { toast } from "sonner";
 import { DownloadButton } from "@/components/ui/download-button";
 import { DishImage } from "@/components/dish-image";

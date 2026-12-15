@@ -1,7 +1,7 @@
 import type { DiningTable } from "@restaurant/api-client";
 import { LayoutGrid, Map as MapIcon, Pencil } from "lucide-react";
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
