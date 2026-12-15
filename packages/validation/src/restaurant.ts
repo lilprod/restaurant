@@ -28,6 +28,10 @@ export const updateStaffSchema = z.object({
   role: staffRoleSchema.optional(),
 });
 
+/** Effacement RGPD d'un membre : l'administrateur saisit le nom complet affiché pour confirmer. */
+export const anonymizeStaffSchema = z.object({ confirmName: z.string().trim().min(1).max(130) });
+export type AnonymizeStaffInput = z.infer<typeof anonymizeStaffSchema>;
+
 // ── Tables ──
 export const tableStatusSchema = z.enum(["FREE", "RESERVED", "OCCUPIED", "CLEANING"]);
 export const tableInputSchema = z.object({

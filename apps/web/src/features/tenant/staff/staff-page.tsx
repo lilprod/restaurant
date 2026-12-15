@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ApiError, type StaffMember, type StaffRole } from "@restaurant/api-client";
 import { createStaffSchema, updateStaffSchema } from "@restaurant/validation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, Pencil, UserPlus } from "lucide-react";
+import { Check, Download, Eraser, Pencil, UserPlus } from "lucide-react";
 import * as React from "react";
 import { Controller, useForm, type Control } from "react-hook-form";
 import { Link } from "react-router-dom";
@@ -16,7 +16,8 @@ import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/cn";
-import { applyApiErrors, errorMessage } from "@/lib/errors";
+import { applyApiErrors, errorMessage, toastError } from "@/lib/errors";
+import { downloadText } from "@/lib/files";
 import { STAFF_ROLE_HINT, STAFF_ROLES, TENANT_ROLE_LABEL } from "@/lib/labels";
 import { tenantKeys } from "@/lib/tenant-keys";
 import { useSession } from "@/providers/session";
@@ -33,6 +34,15 @@ export function StaffPage() {
   const { user } = useSession();
   const [create, setCreate] = React.useState(false);
   const [edit, setEdit] = React.useState<StaffRow | null>(null);
+  const [erase, setErase] = React.useState<StaffRow | null>(null);
+
+  async function exportData(u: StaffRow) {
+    try {
+      const data = await t.api.staff.exportOne(u.id);
+      downloadText(`donnees-${u.firstName}-${u.lastName}.json`.toLowerCase().replace(/\s+/g, "-"), JSON.stringify(data, null, 2), "application/json");
+      toast.success(`Données de ${u.firstName} exportées`);
+    } catch (e) { toastError(e); }
+  }
 
   const list = React.useCallback(async (): Promise<StaffRow[]> => {
     const [staff, security] = await Promise.all([t.api.staff.list(), t.isAdmin ? t.api.security.users() : Promise.resolve([])]);
@@ -60,6 +70,8 @@ export function StaffPage() {
           extraActions: (u) => (
             <>
               <DropdownMenuItem onSelect={() => setEdit(u)}><Pencil /> Modifier le profil et le rôle</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => void exportData(u)}><Download /> Exporter ses données (RGPD)</DropdownMenuItem>
+              {u.id !== user?.id && <DropdownMenuItem destructive onSelect={() => setErase(u)}><Eraser /> Anonymiser (droit à l'effacement)</DropdownMenuItem>}
               <DropdownMenuSeparator />
             </>
           ),
@@ -67,6 +79,7 @@ export function StaffPage() {
         emptyAction={t.isAdmin ? <Button variant="primary" onClick={() => setCreate(true)}><UserPlus /> Ajouter un membre</Button> : undefined}
       />
       {t.isAdmin && <CreateStaffDialog open={create} onOpenChange={setCreate} />}
+      {t.isAdmin && <AnonymizeStaffDialog member={erase} onClose={() => setErase(null)} />}
       {t.isAdmin && <EditStaffDialog member={edit} onClose={() => setEdit(null)} self={edit?.id === user?.id} />}
     </>
   );
@@ -182,6 +195,38 @@ function EditStaffDialog({ member, onClose, self }: { member: StaffRow | null; o
         <Field label="Rôle" hint={self ? "Vous ne pouvez pas changer votre propre rôle." : undefined}><span><RolePicker control={form.control as never} disabled={self} /></span></Field>
         <button type="submit" hidden />
       </form>
+    </Dialog>
+  );
+}
+
+/** Effacement RGPD : confirmation forte par saisie du nom complet. L'opération est irréversible. */
+function AnonymizeStaffDialog({ member, onClose }: { member: StaffRow | null; onClose: () => void }) {
+  const t = useTenant();
+  const qc = useQueryClient();
+  const [typed, setTyped] = React.useState("");
+  const [error, setError] = React.useState<string | null>(null);
+  const fullName = member ? `${member.firstName} ${member.lastName}`.trim() : "";
+  React.useEffect(() => { setTyped(""); setError(null); }, [member]);
+  const erase = useMutation({
+    mutationFn: () => t.api.staff.anonymize(member!.id, { confirmName: typed }),
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: tenantKeys.staff(t.root) }); toast.success(`Le compte de ${fullName} a été anonymisé`); onClose(); },
+    onError: (e) => setError(errorMessage(e)),
+  });
+  const ready = typed.trim().replace(/\s+/g, " ").toLowerCase() === fullName.replace(/\s+/g, " ").toLowerCase() && fullName !== "";
+  return (
+    <Dialog open={!!member} onOpenChange={(o) => !o && !erase.isPending && onClose()} title={member ? `Anonymiser ${fullName} ?` : ""}
+      description="Droit à l'effacement : cette action est définitive."
+      footer={<><Button variant="ghost" onClick={onClose} disabled={erase.isPending}>Annuler</Button><Button variant="danger" disabled={!ready} loading={erase.isPending} onClick={() => erase.mutate()}>Anonymiser définitivement</Button></>}>
+      <div className="flex flex-col gap-4">
+        <Callout tone="warning" title="Ce qui sera effacé">
+          Le compte est désactivé, ses sessions et notifications fermées ; nom, email, téléphone, photo, code de pointage et notes sont effacés.
+          Les commandes, paiements, pointages, paie et le journal d'audit sont conservés (obligations légales), rattachés à « Ancien membre ».
+        </Callout>
+        {error && <Callout tone="danger">{error}</Callout>}
+        <Field label={`Saisissez « ${fullName} » pour confirmer`}>
+          <Input autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && ready && !erase.isPending) erase.mutate(); }} />
+        </Field>
+      </div>
     </Dialog>
   );
 }

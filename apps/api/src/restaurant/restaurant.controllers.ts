@@ -5,9 +5,9 @@ import { FileInterceptor } from "@nestjs/platform-express";
 import { ApiBearerAuth, ApiConsumes, ApiTags } from "@nestjs/swagger";
 import { z } from "zod";
 import {
-  CategoryInput, CreateOrderInput, FormulaInput, FormulaUpdateInput, PromotionInput, CreateStaffInput, ListOrdersQuery, MenuItemInput, OrderItemInput, OrderPaymentInput, TableInput, TableCreateInput,
+  CategoryInput, CreateOrderInput, FormulaInput, FormulaUpdateInput, PromotionInput, CreateStaffInput, AnonymizeStaffInput, ListOrdersQuery, MenuItemInput, OrderItemInput, OrderPaymentInput, TableInput, TableCreateInput,
   addItemsSchema, availabilitySchema, categoryInputSchema, categoryUpdateSchema, closeRegisterSchema, createOrderSchema,
-  createStaffSchema, itemStatusSchema, listOrdersQuerySchema, menuItemInputSchema, menuItemUpdateSchema, openRegisterSchema,
+  createStaffSchema, anonymizeStaffSchema, itemStatusSchema, listOrdersQuerySchema, menuItemInputSchema, menuItemUpdateSchema, openRegisterSchema,
   orderPaymentSchema, reasonSchema, reorderSchema, tableCreateSchema, tableStatusSchema, tableUpdateSchema, updateOrderItemSchema,
   updateStaffSchema, formulaInputSchema, formulaUpdateSchema, promotionActiveSchema, promotionInputSchema,
 } from "@restaurant/validation";
@@ -23,6 +23,7 @@ import { MenuExtrasService } from "./menu-extras.service";
 import { MenuService } from "./menu.service";
 import { OrdersService } from "./orders.service";
 import { RegisterService } from "./register.service";
+import { StaffGdprService } from "./staff-gdpr.service";
 import { StaffService } from "./staff.service";
 import { TablesService } from "./tables.service";
 
@@ -34,7 +35,7 @@ const UUID = new ParseUUIDPipe();
 @UseGuards(TenantAuthGuard)
 @Controller("tenant/staff")
 export class StaffController {
-  constructor(private readonly staff: StaffService) {}
+  constructor(private readonly staff: StaffService, private readonly gdpr: StaffGdprService) {}
 
   @Get() @TenantRoles(...MANAGERS)
   list(@CurrentAccount() a: Account) { return this.staff.list(t(a)); }
@@ -45,6 +46,19 @@ export class StaffController {
   @Patch(":id") @TenantRoles("ADMIN")
   update(@CurrentAccount() a: Account, @Param("id", UUID) id: string, @Body(new ZodPipe(updateStaffSchema)) body: Record<string, string>) {
     return this.staff.update(t(a), id, body, a.id);
+  }
+
+  /** RGPD : chacun télécharge ses propres données (déclarée avant `:id/data-export`). */
+  @Get("me/data-export") @TenantRoles(...STAFF, "DRIVER")
+  exportMine(@CurrentAccount() a: Account) { return this.gdpr.export(t(a), a.id, a.id); }
+
+  @Get(":id/data-export") @TenantRoles("ADMIN")
+  exportOne(@CurrentAccount() a: Account, @Param("id", UUID) id: string) { return this.gdpr.export(t(a), id, a.id); }
+
+  /** Effacement : anonymisation par l'administrateur, confirmée par la saisie du nom complet. Idempotent. */
+  @Post(":id/anonymize") @HttpCode(200) @TenantRoles("ADMIN")
+  anonymize(@CurrentAccount() a: Account, @Param("id", UUID) id: string, @Body(new ZodPipe(anonymizeStaffSchema)) body: AnonymizeStaffInput) {
+    return this.gdpr.anonymize(t(a), id, a.id, body.confirmName);
   }
 }
 

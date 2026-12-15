@@ -16,6 +16,7 @@ import {
   KitchenController, MenuController, MenuExtrasController, OrdersController, PublicMenuController, RegisterController, StaffController,
   TablesController, TenantDashboardController,
 } from "./restaurant.controllers";
+import { StaffGdprService } from "./staff-gdpr.service";
 import { StaffService } from "./staff.service";
 import { TablesService } from "./tables.service";
 
@@ -27,7 +28,7 @@ import { TablesService } from "./tables.service";
     RegisterController, TenantDashboardController, FloorPlansController, FloorTablesController, OrderMoveController,
   ],
   providers: [
-    PlanLimitsService, StaffService, TablesService, FloorService, MenuService, MenuExtrasService, Clock, OrdersService, RegisterService, DashboardService,
+    PlanLimitsService, StaffService, StaffGdprService, TablesService, FloorService, MenuService, MenuExtrasService, Clock, OrdersService, RegisterService, DashboardService,
     RealtimeService, RealtimeGateway,
     StockService, // P3 : déduction de stock dans la transaction des commandes (module Stock : src/inventory)
   ],

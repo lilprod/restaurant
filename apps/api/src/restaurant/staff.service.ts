@@ -5,10 +5,10 @@ import { PasswordService } from "../security/password.service";
 import { SecurityPolicyService } from "../security/security-policy.service";
 import { PlanLimitsService } from "./plan-limits.service";
 
-const view = (u: { id: string; email: string; firstName: string; lastName: string; phone: string | null; role: string; isActive: boolean; twoFactorEnabled: boolean; lastLoginAt: Date | null; createdAt: Date; mustChangePassword: boolean }) => ({
+const view = (u: { id: string; email: string; firstName: string; lastName: string; phone: string | null; role: string; isActive: boolean; twoFactorEnabled: boolean; lastLoginAt: Date | null; createdAt: Date; mustChangePassword: boolean; anonymizedAt?: Date | null }) => ({
   id: u.id, email: u.email, firstName: u.firstName, lastName: u.lastName, phone: u.phone, role: u.role,
   isActive: u.isActive, twoFactorEnabled: u.twoFactorEnabled, mustChangePassword: u.mustChangePassword,
-  lastLoginAt: u.lastLoginAt, createdAt: u.createdAt,
+  lastLoginAt: u.lastLoginAt, createdAt: u.createdAt, anonymizedAt: u.anonymizedAt ?? null,
 });
 
 /** Comptes du personnel d'un restaurant (la sécurité de ces comptes est gérée par AccountAdminService). */
@@ -50,6 +50,7 @@ export class StaffService {
     return this.prisma.asTenant(tenantId, async (tx) => {
       const u = await tx.user.findFirst({ where: { id, tenantId, role: { not: "CUSTOMER" } } });
       if (!u) throw new NotFoundException("Membre introuvable");
+      if (u.anonymizedAt) throw new ConflictException("Ce compte a été anonymisé : il ne peut plus être modifié");
       if (patch.role && patch.role !== u.role && id === actorId) throw new ConflictException("Vous ne pouvez pas changer votre propre rôle");
       const updated = await tx.user.update({ where: { id }, data: patch as never });
       await tx.auditLog.create({ data: { tenantId, userId: actorId, action: "staff.update", entity: "User", entityId: id, metadata: patch } });
