@@ -37,6 +37,7 @@ import { BrandingEditor } from "../../settings/branding-editor";
 import type { SettingsAdapter } from "../../settings/common";
 import { BusinessForm, LocalizationForm, OperationsForm, SecurityPolicyForm } from "../../settings/forms";
 import { papi, pk, useCanWrite } from "../hooks";
+import { TenantAuditTab } from "../audit/audit-page";
 import { RecordPaymentDialog } from "../payments/record-payment-dialog";
 
 export function TenantDetailPage() {
@@ -122,12 +123,14 @@ export function TenantDetailPage() {
           <TabsTrigger value="parametres">Paramètres</TabsTrigger>
           <TabsTrigger value="securite" count={t.usersCount}>Sécurité</TabsTrigger>
           <TabsTrigger value="connexions">Connexions</TabsTrigger>
+          <TabsTrigger value="journal">Journal</TabsTrigger>
         </TabsList>
         <TabsContent value="apercu"><Overview t={t} onPay={canWrite ? () => setPayOpen(true) : undefined} /></TabsContent>
         <TabsContent value="licences"><Subscriptions tenantId={id} canWrite={canWrite} onPay={() => setPayOpen(true)} /></TabsContent>
         <TabsContent value="parametres"><TenantSettingsSupport t={t} canWrite={canWrite} /></TabsContent>
         <TabsContent value="securite"><TenantUsers tenantId={id} canWrite={canWrite} /></TabsContent>
         <TabsContent value="connexions"><TenantEvents tenantId={id} /></TabsContent>
+        <TabsContent value="journal"><TenantAuditTab tenantId={id} /></TabsContent>
       </Tabs>
 
       {canWrite && <RecordPaymentDialog open={payOpen} onOpenChange={setPayOpen} tenantId={id} />}

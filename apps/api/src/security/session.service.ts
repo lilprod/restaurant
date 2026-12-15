@@ -79,6 +79,7 @@ export class SessionService {
     if (now.getTime() - prev.rotatedAt.getTime() > ROTATION_GRACE_MS) {
       await this.prisma.refreshToken.updateMany({ where: { id: prev.id, revokedAt: null }, data: { revokedAt: now } });
       if (prev.userId) await this.dropPush({ sessionId: prev.id, userId: prev.userId });
+      await this.auditTokenReuse(prev, meta, now);
       return null;
     }
     const refreshToken = randomBytes(48).toString("base64url");
@@ -88,6 +89,32 @@ export class SessionService {
       data: { tokenHash: hashToken(refreshToken), lastUsedAt: now, ip: meta.ip, userAgent: meta.userAgent },
     });
     return claimed.count === 1 ? { row: prev, refreshToken } : null;
+  }
+
+  /** Vol présumé : trace dans le journal d'audit (jamais le jeton). Une panne d'audit ne doit pas rouvrir la session. */
+  private async auditTokenReuse(
+    prev: { id: string; userId: string | null; platformUserId: string | null; tenantId: string | null; rotatedAt: Date | null },
+    meta: RequestMeta,
+    now: Date,
+  ) {
+    const metadata = {
+      ip: meta.ip,
+      userAgent: meta.userAgent ? meta.userAgent.slice(0, 120) : null,
+      sinceRotationSeconds: Math.round((now.getTime() - (prev.rotatedAt?.getTime() ?? now.getTime())) / 1000),
+    };
+    const action = "security.session.token_reuse";
+    try {
+      if (prev.tenantId && prev.userId) {
+        const tenantId = prev.tenantId;
+        await this.prisma.asTenant(tenantId, (tx) =>
+          tx.auditLog.create({ data: { tenantId, userId: prev.userId, action, entity: "Session", entityId: prev.id, metadata, ip: meta.ip } }),
+        );
+      } else if (prev.platformUserId) {
+        await this.prisma.platformAuditLog.create({ data: { actorId: prev.platformUserId, action, entity: "Session", entityId: prev.id, metadata } });
+      }
+    } catch {
+      /* la révocation a déjà eu lieu */
+    }
   }
 
   async isActive(sid: string, accountId: string): Promise<boolean> {

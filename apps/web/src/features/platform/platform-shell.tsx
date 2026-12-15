@@ -1,4 +1,4 @@
-import { BarChart3, Bell, CreditCard, Inbox, Layers, LayoutDashboard, Plus, Receipt, Settings, ShieldCheck, Store, Users } from "lucide-react";
+import { BarChart3, Bell, CreditCard, Inbox, Layers, LayoutDashboard, Plus, Receipt, ScrollText, Settings, ShieldCheck, Store, Users } from "lucide-react";
 import * as React from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import { AppShell, type NavItem } from "@/layouts/app-shell";
@@ -24,6 +24,7 @@ export function PlatformShell() {
     ...(superAdmin ? [
       { to: "/admin/equipe", label: "Équipe", icon: <Users />, keywords: ["utilisateurs", "support"] },
       { to: "/admin/securite", label: "Sécurité", icon: <ShieldCheck />, keywords: ["connexions", "journal"] },
+      { to: "/admin/journal", label: "Journal d’audit", icon: <ScrollText />, keywords: ["audit", "historique", "actions", "traçabilité"] },
     ] : []),
   ], [superAdmin]);
 
