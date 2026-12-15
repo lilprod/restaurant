@@ -2,7 +2,7 @@ import type { Review, ReviewStats } from "@restaurant/api-client";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye, EyeOff, MessageSquareReply, Star, Trash2 } from "lucide-react";
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

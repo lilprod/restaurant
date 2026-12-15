@@ -6,7 +6,7 @@ import { Check, Layers, Pencil, Plus, RefreshCw, Users, LayoutGrid, Clock } from
 import { motion } from "motion/react";
 import * as React from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

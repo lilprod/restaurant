@@ -2,7 +2,7 @@ import type { NotificationList, NotificationLogItem, NotificationsQuery } from "
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, BellRing, Mail, MessageSquare, RefreshCw, RotateCw, SearchX, X } from "lucide-react";
 import * as React from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { toast } from "sonner";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

@@ -1,7 +1,7 @@
 import { zonedDay } from "@restaurant/utils";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight, Check, ShieldCheck, SquarePlus, Store, Palette, UtensilsCrossed } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AnimatedNumber } from "@/components/ui/animated-number";
 import { Button } from "@/components/ui/button";

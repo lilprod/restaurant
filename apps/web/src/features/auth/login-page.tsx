@@ -5,7 +5,7 @@ import { ArrowLeft, KeyRound, LockKeyhole, ShieldCheck } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import * as React from "react";
 import { useForm } from "react-hook-form";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import type { z } from "zod";
 import { PasswordInput } from "@/components/password-input";
 import { Button } from "@/components/ui/button";

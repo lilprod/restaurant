@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import * as React from "react";
 import { useForm } from "react-hook-form";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { toast } from "sonner";
 import type { z } from "zod";
 import { Badge, StatusBadge } from "@/components/ui/badge";

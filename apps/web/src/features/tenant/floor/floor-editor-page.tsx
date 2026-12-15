@@ -2,7 +2,7 @@ import type { DiningTable, FloorPlan, TableLayoutEntry, TableShape } from "@rest
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Copy, MoreHorizontal, Pencil, Plus, RotateCcw, RotateCw, Save, Trash2, Undo2, ZoomIn, ZoomOut } from "lucide-react";
 import * as React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";

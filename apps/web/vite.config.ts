@@ -97,7 +97,7 @@ export default defineConfig({
         manualChunks(id) {
           if (!id.includes("node_modules")) return undefined;
           const pkg = /node_modules\/((?:@[^/]+\/)?[^/]+)\/(?!.*node_modules)/.exec(id)?.[1] ?? "";
-          if (/^(react|react-dom|scheduler|react-router|react-router-dom|@remix-run\/router)$/.test(pkg)) return "react";
+          if (/^(react|react-dom|scheduler|react-router|cookie|set-cookie-parser|turbo-stream)$/.test(pkg)) return "react";
           if (/^(recharts|d3-.*|victory-vendor|@reduxjs\/toolkit|redux|immer|reselect|es-toolkit|decimal\.js-light)$/.test(pkg)) return "charts";
           if (/^(motion|framer-motion|motion-dom|motion-utils)$/.test(pkg)) return "motion";
           if (/^(zod|react-hook-form|@hookform\/resolvers)$/.test(pkg)) return "forms-vendor";

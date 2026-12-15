@@ -2,7 +2,7 @@ import type { DiningTable, Order } from "@restaurant/api-client";
 import { tableStatusTone } from "@restaurant/ui-tokens";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowRight, BellRing, ClipboardList, HandPlatter, ShoppingBag, SquarePlus } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { toast } from "sonner";
 import { ToneDot } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

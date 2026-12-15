@@ -4,7 +4,7 @@ import { customerSignupSchema, tenantLoginSchema } from "@restaurant/validation"
 import { LockKeyhole, UserPlus } from "lucide-react";
 import * as React from "react";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import type { z } from "zod";
 import { PasswordInput } from "@/components/password-input";
 import { Button } from "@/components/ui/button";

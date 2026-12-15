@@ -2,7 +2,7 @@ import { orderLines } from "@/lib/order-lines";
 import { useQuery } from "@tanstack/react-query";
 import QRCode from "qrcode";
 import { ArrowLeft, Printer } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/error-state";
 import { Skeleton } from "@/components/ui/skeleton";

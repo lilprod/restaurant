@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Bike, Check, ChefHat, ClockAlert, Phone, ReceiptText, Star, UtensilsCrossed } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import * as React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { publicSpace } from "@/app/spaces";
 import { Button } from "@/components/ui/button";
 import { Callout } from "@/components/ui/callout";

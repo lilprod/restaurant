@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarDays, LogOut, MailCheck, Star, UserRound } from "lucide-react";
 import * as React from "react";
-import { Navigate, useLocation, useSearchParams } from "react-router-dom";
+import { Navigate, useLocation, useSearchParams } from "react-router";
 import { toast } from "sonner";
 import { FullScreenLoader } from "@/features/auth/require-session";
 import { Button } from "@/components/ui/button";

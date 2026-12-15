@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom";
+import { Navigate } from "react-router";
 import { useSpacePath } from "@/providers/space";
 import { TenantDashboardPage } from "../dashboard-page";
 import { useTenant } from "../hooks";

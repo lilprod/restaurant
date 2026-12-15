@@ -1,7 +1,7 @@
 import { ApiError, type PublicAvailability } from "@restaurant/api-client";
 import { CalendarX2 } from "lucide-react";
 import * as React from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { BrandMark } from "@/components/brand-mark";
 import { ThemeToggleButton } from "@/components/theme-toggle";
 import { Skeleton } from "@/components/ui/skeleton";

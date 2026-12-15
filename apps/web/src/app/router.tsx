@@ -1,5 +1,5 @@
 import * as React from "react";
-import { createBrowserRouter, Navigate, Outlet, useLocation, useParams, type RouteObject } from "react-router-dom";
+import { createBrowserRouter, Navigate, Outlet, useLocation, useParams, type RouteObject } from "react-router";
 import { ForgotPasswordPage } from "@/features/auth/forgot-password-page";
 import { LoginPage } from "@/features/auth/login-page";
 import { FullScreenLoader, RequireSession } from "@/features/auth/require-session";

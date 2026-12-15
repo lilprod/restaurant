@@ -1,7 +1,7 @@
 import type { PaymentListItem } from "@restaurant/api-client";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Receipt, RefreshCw, SearchX, X } from "lucide-react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { AnimatedNumber } from "@/components/ui/animated-number";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

@@ -2,7 +2,7 @@ import type { Order, OrdersQuery } from "@restaurant/api-client";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ClipboardList, SquarePlus, X } from "lucide-react";
 import * as React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { LiveIndicator } from "@/components/live-indicator";
 import { Button } from "@/components/ui/button";
 import { DataTable, Pagination, type Column } from "@/components/ui/data-table";

@@ -1,6 +1,6 @@
 import { BellRing, X } from "lucide-react";
 import * as React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { useUser } from "@/providers/session";
 import { useSpacePath } from "@/providers/space";

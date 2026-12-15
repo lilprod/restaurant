@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "react-router";
 import { BrandMark } from "@/components/brand-mark";
 import { Spinner } from "@/components/ui/spinner";
 import { useSession } from "@/providers/session";

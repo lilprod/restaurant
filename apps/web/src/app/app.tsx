@@ -1,6 +1,6 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "motion/react";
-import { RouterProvider } from "react-router-dom";
+import { RouterProvider } from "react-router/dom";
 import { Toaster } from "sonner";
 import { PrintHost } from "@/components/print-host";
 import { ConfirmProvider } from "@/components/ui/confirm";

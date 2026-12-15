@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import * as React from "react";
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import { Link, Outlet, useNavigate } from "react-router";
 import type { CommandEntry } from "@/components/command-palette";
 import { AppShell, type NavItem } from "@/layouts/app-shell";
 import { daysUntil, formatDate } from "@/lib/format";

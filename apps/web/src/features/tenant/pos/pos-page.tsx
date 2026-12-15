@@ -5,7 +5,7 @@ import { deliveryMinimumError } from "@restaurant/utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Bike, Clock, MapPin, LayoutGrid, Layers, Search, ShoppingBag, ShoppingCart, Star, UtensilsCrossed, X } from "lucide-react";
 import * as React from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 import { toast } from "sonner";
 import { DishImage } from "@/components/dish-image";
 import { Badge, toneDotClass } from "@/components/ui/badge";

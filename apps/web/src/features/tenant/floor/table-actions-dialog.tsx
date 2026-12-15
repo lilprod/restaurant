@@ -2,7 +2,7 @@ import type { DiningTable, Reservation } from "@restaurant/api-client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowRightLeft, Brush, CheckCircle2, ClipboardList, Combine, Split, SquarePlus, Users, UtensilsCrossed } from "lucide-react";
 import * as React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

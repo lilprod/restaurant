@@ -1,5 +1,5 @@
 import { CloudOff, RefreshCw, TriangleAlert } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 import { cn } from "@/lib/cn";
 import { useOffline } from "@/providers/offline";
 import { useSpacePath } from "@/providers/space";
