@@ -384,6 +384,16 @@ export interface StaffMember {
   mustChangePassword: boolean;
   lastLoginAt: ISODate | null;
   createdAt: ISODate;
+  /** Renseigné quand le compte a été anonymisé (RGPD) : il ne peut plus être réactivé. */
+  anonymizedAt: ISODate | null;
+}
+
+/** Export RGPD d'un membre du personnel (JSON à télécharger) : profil, fiche, créneaux, pointages, absences, messages, sessions, connexions. */
+export interface StaffDataExport {
+  exportedAt: ISODate;
+  profile: Record<string, unknown>;
+  staffFile: Record<string, unknown> | null;
+  shifts: unknown[]; attendances: unknown[]; absences: unknown[]; messages: unknown[]; sessions: unknown[]; loginEvents: unknown[];
 }
 
 export type TableStatus = "FREE" | "RESERVED" | "OCCUPIED" | "CLEANING";

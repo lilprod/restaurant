@@ -35,9 +35,17 @@ export class AccountAdminService {
     return acc;
   }
 
+  /** Un compte anonymisé (RGPD) ne revient plus : ni réactivation, ni nouveau mot de passe. */
+  private async assertNotAnonymized(space: Space, tenantId: string | null, id: string) {
+    if (space !== "tenant" || !tenantId) return;
+    const gone = await this.prisma.asTenant(tenantId, (tx) => tx.user.count({ where: { id, tenantId, anonymizedAt: { not: null } } }));
+    if (gone) throw new ConflictException("Ce compte a été anonymisé : il ne peut plus être utilisé");
+  }
+
   /** Mot de passe temporaire à transmettre en main propre ; l'utilisateur devra le changer à la première connexion. */
   async resetPassword(space: Space, tenantId: string | null, id: string, actor: Actor) {
     const acc = await this.target(space, tenantId, id);
+    await this.assertNotAnonymized(space, tenantId, id);
     const policy = await this.policies.get(space, tenantId);
     const temporaryPassword = this.passwords.generateTemporary(policy);
     await this.repo.update(space, id, tenantId, {
@@ -75,6 +83,7 @@ export class AccountAdminService {
   async setActive(space: Space, tenantId: string | null, id: string, isActive: boolean, actor: Actor) {
     if (actor.kind === space && actor.id === id && !isActive) throw new ConflictException("Vous ne pouvez pas désactiver votre propre compte");
     await this.target(space, tenantId, id);
+    if (isActive) await this.assertNotAnonymized(space, tenantId, id);
     await this.repo.update(space, id, tenantId, { isActive });
     if (!isActive) await this.sessions.revokeAll({ space, id });
     await this.audit(space, tenantId, actor, isActive ? "security.activate" : "security.deactivate", id);
