@@ -23,7 +23,7 @@ RUN DATABASE_URL=x pnpm --filter api prisma:generate \
 # Dépendances de production seules, dans /out, avec leur propre client Prisma généré.
 # hadolint ignore=DL3003
 RUN pnpm --filter api --prod deploy /out \
- && cp -r apps/api/prisma /out/prisma \
+ && cp -R apps/api/prisma /out/prisma \
  && cd /out && DATABASE_URL=x /app/apps/api/node_modules/.bin/prisma generate --schema prisma/schema.prisma
 
 # ── Outils : migrations, rls.sql, seed (jamais exposé) ──

@@ -11,7 +11,7 @@ MSG="${2:-instantané}"
 cd "$(git rev-parse --show-toplevel)"
 BRANCH="wip/$ID"
 TMP_INDEX="$(mktemp)"; trap 'rm -f "$TMP_INDEX"' EXIT
-cp .git/index "$TMP_INDEX" 2>/dev/null || true
+cp "$(git rev-parse --git-path index)" "$TMP_INDEX" 2>/dev/null || rm -f "$TMP_INDEX"   # worktree : .git peut être un fichier
 export GIT_INDEX_FILE="$TMP_INDEX"
 git add -A
 TREE="$(git write-tree)"

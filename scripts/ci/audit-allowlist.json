@@ -6,5 +6,9 @@
   "GHSA-mrhx-c7xc-m3w5": {
     "reason": "zod 3 (corrigé seulement en zod 4, migration majeure) ; corps JSON limités à 100 Ko par Express, ce qui borne les collections validées",
     "until": "2027-02-01"
+  },
+  "GHSA-x8j4-g9rr-8j87": {
+    "reason": "react-router 6 (corrigé seulement en 7.18.3, migration majeure en cours : PR « React Router 7 / Vitest 4 ») ; motifs de routes fixes, aucune URL fournie par l'utilisateur passée à matchPath",
+    "until": "2027-01-15"
   }
 }
